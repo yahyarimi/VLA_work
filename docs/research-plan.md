@@ -2,14 +2,13 @@
 
 **Improving Causal Reasoning–Action Faithfulness in Vision–Language–Action Models for Robotic Manipulation**
 
-Source of study decisions: the researcher's supplied *MSc Thesis Research Context*, sections 2–11. The brief describes a local research setup and frozen records. This checkout contains the offline checks and synthetic tests. It has no verified LIBERO episodes, model checkpoints, approvals or measured policy results.
+The researcher's *MSc Thesis Research Context* defines the objectives. [Archive evidence and reproduction steps](archive-evidence.md) reconcile this plan with the later recovery notes and primary records in `yahyarimi/causal-vla-thesis` at `e17c01c`. SmolVLA is the experimental policy. The older archive README still names OpenVLA.
 
 ## Where to resume
 
-1. Locate the **original** split manifest, partial-validation observation list, annotation records, masks and approval evidence. Retain source versions and digests. Reconcile their actual formats with the [offline audit](offline-audit.md). Never regenerate a split or select substitute frames to meet counts.
-2. Review the decision-time annotation rules, vocabulary, reference frame, provenance and independent support for each component. Confirm the scoring conventions with the original protocol before evaluating predictions.
-3. Audit a copy of the normalized records. Compare observation identities to the frozen list and check for repeated content using the source episodes. Document discrepancies before using any labels.
-4. Recover the existing local Ubuntu/Conda package versions, simulator bridge and checkpoint revision. Verify preprocessing and replay one development observation through unmodified SmolVLA with fixed noise. Keep test episodes sealed for the final protocol.
+1. Review the [claim and evidence index](archive-evidence.md) with the supervisor. The T052 archive trace is recorded here. The source tracker has not been edited. Keep the improvement hypothesis open until a scope decision is documented.
+2. Preserve the Day 46 frozen labels and the subsequent provisional review separately. Resolve reviewer provenance, first-pass blinding, semantic validity, class support and coverage before accepting independent labels. An eligible independent custodian must handle the restricted historical image check.
+3. The original split and annotation records are available. The archive omits the full raw demonstrations and model weights. Preserve the original memberships. Do not run new validation predictions, access reserved observations or begin training on the basis of this archive check. Any future experiment needs the applicable data, protocol and approvals.
 
 ## Research questions and evidence
 
@@ -26,7 +25,7 @@ Source of study decisions: the researcher's supplied *MSc Thesis Research Contex
 
 **Data.** LIBERO-Spatial has ten tasks, with 40 training, five validation and five test demonstrations per task in the specified partition. Episode separation, historical membership and content uniqueness each require their own evidence. The partial validation set covers 80 observations from ten demonstrations across two tasks. Its scope cannot support claims about all ten tasks.
 
-**Reasoning predictor.** R0 uses the instruction alone. R1 adds robot state, R2 adds both cameras instead of state, and R3 uses all three modalities. R4 evaluates R3 with shuffled observations. Freeze the shuffle rule, seed and matching unit before comparison. Report variable-component macro balanced accuracy for the wider protocol, with component accuracies, recalls, confusion matrices and masked exact match. The smaller partial-validation protocol uses relational macro balanced accuracy. Only the latter scorer is implemented here.
+**Reasoning predictor.** R0 uses the instruction alone. R1 adds robot state, R2 adds both cameras instead of state, and R3 uses all three modalities. R4 evaluates R3 with shuffled observations. Freeze the shuffle rule, seed and matching unit before comparison. Report variable-component macro balanced accuracy for the wider protocol, with component accuracies, recalls, confusion matrices and masked exact match. The smaller partial-validation protocol uses relational macro balanced accuracy. The local scorer covers the primary relational calculation and complete-triple exact match. The frozen protocol also calls for supported-only diagnostics, per-demonstration reports and unsupported-class recall before a future authorized evaluation.
 
 **Action policy.** Use LeRobot and pretrained SmolVLA. Compare the original policy, a zero-output conditioning adapter and a learned adapter. The adapter should supply categorical reasoning through the state-conditioning pathway. Prompt edits diagnose language sensitivity. They cannot establish the effect of a dedicated reasoning adapter. OpenVLA is an architectural reference. Direct evaluation of OpenVLA-7B is optional.
 
@@ -42,3 +41,4 @@ Source of study decisions: the researcher's supplied *MSc Thesis Research Contex
 | --- | --- | --- |
 | Repository foundation | Command recorder and regression tests | Record model-specific runtime details with future runs |
 | First implementation | Five-field state, single-component edits, split checks and partial-validation scorer tested on synthetic fixtures | Reconcile source manifests, approval evidence and masks before scoring study data |
+| Archive reconciliation and T052 | [Pinned source trace](archive.json), 500 assignments, 80 frozen validation rows and 165 archived comparisons | Supervisor scope decision and independent evidence requirements remain open |

@@ -54,7 +54,9 @@ python3 -m unittest discover -s tests -p test_metrics.py -v
 - Optional training support describes the submitted training annotations. A false flag means absent from that export. Check completeness before claiming a class was unseen during training. The flag never filters validation classes. Confusion matrices have gold rows and predicted columns, with zero counts omitted. Scores range from zero to one.
 - These are pooled descriptive scores. The code does not estimate uncertainty or treat frames as independent trials.
 
-## 3. Audit existing records
+## 3. Understand the optional interchange format
+
+For the actual thesis archive use [the read-only trace](archive-evidence.md). The historical labels have no approval for new prediction scoring. The command examples below describe synthetic exercises or a future separately authorized protocol.
 
 The following JSONL format is a proposed local interchange format. Keep original files, masks and review evidence unchanged. Map stable IDs to canonical strings consistently, including case and leading zeros. Do not infer labels or membership. Use one UTF-8 JSON object per line and keep files under the ignored `data/` directory.
 

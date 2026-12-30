@@ -2,8 +2,9 @@
 
 **Improving Causal Reasoning–Action Faithfulness in Vision–Language–Action Models for Robotic Manipulation**
 
-We are investigating whether changing a reasoning component leads to an appropriate change in a robot's action. This first milestone covers structured reasoning, split integrity and relational scoring. No model has been trained or evaluated in this checkout.
+We are investigating whether changing a reasoning component leads to an appropriate change in a robot's action. The current milestone traces the original SmolVLA evidence and checks archived action distances and annotation coverage. This checkout has not run a new model experiment.
 
+- Start with the [archive evidence and reproduction steps](docs/archive-evidence.md) for the real records and claim limits.
 - Read the [study design and handover](docs/research-plan.md) for the SmolVLA and LIBERO-Spatial plan.
 - Follow the [first exercise](docs/offline-audit.md) to edit one label, check a metric by hand and understand the data audit.
 
@@ -34,6 +35,9 @@ Open `run.json` in the printed directory. Compare `command`, `commit`, `dirty` a
 | `vla/reasoning.py` | Five-field reasoning state and single-component edits |
 | `vla/splits.py` | Episode identity, optional digests and per-task partition checks |
 | `vla/metrics.py` | Relational balanced accuracy and joint exact match |
+| `vla/archive.py` | Read the pinned source revision and verify evidence digests |
+| `vla/coverage.py` | Reconcile training and frozen validation records |
+| `vla/interventions.py` | Recompute archived prompt sensitivity from action vectors |
 | `vla/audit.py` | Validate JSONL inputs and record aligned scores |
 | `scripts/run.py` | Launch a command and record its provenance and outcome |
 | `tests/` | Automated checks |

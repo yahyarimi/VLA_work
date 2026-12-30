@@ -1,0 +1,286 @@
+{
+  "adapter_archive_checks": {
+    "day40_conditioning_source": "offline_gold_reference",
+    "day40_nonzero_gradients": [
+      "projector.3.bias",
+      "projector.3.weight"
+    ],
+    "day40_optimizer_steps": 0,
+    "zero_adapter_first_action_equal": true
+  },
+  "coverage_recomputed": {
+    "day42_train": {
+      "approved_components": 181,
+      "demonstrations": 6,
+      "masked_components": 203,
+      "observations": 48,
+      "tasks": 2
+    },
+    "day45_train": {
+      "approved_components": 382,
+      "demonstrations": 12,
+      "masked_components": 290,
+      "observations": 84,
+      "tasks": 2
+    },
+    "day46_validation": {
+      "approved_components": 320,
+      "complete_relational_triples": 80,
+      "demonstrations": 10,
+      "masked_components": 320,
+      "observations": 80,
+      "tasks": 2,
+      "training_supported_approved_targets": 301,
+      "training_supported_relational_triples": 61
+    },
+    "partition": {
+      "content_hashes_checked": false,
+      "counts": {
+        "test": 50,
+        "train": 400,
+        "validation": 50
+      },
+      "episodes": 500,
+      "tasks": 10
+    }
+  },
+  "day53_reported_only": {
+    "exact_complete_provisional_relational_triples": 31,
+    "exact_complete_training_supported_relational_triples": 2,
+    "generator_training_authorized": false,
+    "independent_validation_labels_available": false,
+    "new_validation_labels_promoted": 0,
+    "pending_readiness_requirements": [
+      "historical_image_content_uniqueness_verified",
+      "independent_validation_labels_available",
+      "new_training_authorization_committed"
+    ]
+  },
+  "files": {
+    "experiments/day11/03_reasoning_conditioned_smolvla_inference.py": {
+      "added": "c4b99accc58619a20799d7a3bc4431342a964ad0",
+      "sha256": "20d05fb09cd19bcace2b943087cd70cbe06855fd75ae1b994fe63ee94ec38bad"
+    },
+    "experiments/day11/04_multistate_reasoning_sensitivity.py": {
+      "added": "5ba9103727918f50bec01ce91ca7f7d034e2dfed",
+      "sha256": "83846ca6bbf8e2f0fbd834a9130c524abb8941d60b7552ab26bb7aea8560b8bc"
+    },
+    "experiments/day11/06_multistate_matched_surface_controls.py": {
+      "added": "bff3ff528339cd6ee577246cdc77ce10361ad393",
+      "sha256": "a1a17bf1b45ddf5618a2812b6751318203dee67aedc29eafb79bc2edff9e79bb"
+    },
+    "experiments/day12/02_multiseed_reasoning_inference.py": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "680c610b8142960fab5502ccb3cac8e16cef7855e708c1d1f1ba60fd14995f7a"
+    },
+    "experiments/day12/03_verify_and_aggregate_multiseed.py": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "3376e6781a852b36db75b2bd4d1df28838247a193e2c68075d86cf0f8cb3b0dc"
+    },
+    "experiments/day12/04_field_component_diagnostics.py": {
+      "added": "f096cd5d8cf365e33edccd6396fc68b689bf5500",
+      "last_change": "9247a4f977f0dc800a4336b1908755ec68c35138",
+      "original_sha256": "120634db00b0e7fd86c0335251512c7d706ac6d0d61ca2d752a88cfd5f844097",
+      "sha256": "9df7ff2622dcd973afedb164e673e76aeb06b164a8189327d30f6c51fff3a7b3"
+    },
+    "experiments/day12/05_field_control_sensitivity.py": {
+      "added": "f096cd5d8cf365e33edccd6396fc68b689bf5500",
+      "last_change": "9247a4f977f0dc800a4336b1908755ec68c35138",
+      "original_sha256": "69409cb7ce8277c1e3103bd2e920638cd4dce8dac633203a0cbd19683e094aed",
+      "sha256": "a19e933e8888f2e467aee85869065f602ed6ec883b977369aa755b8c26b1d723"
+    },
+    "experiments/day13/01_build_protocol_v2_registry.py": {
+      "added": "32dbf0290aaee1a5ee6e2838f14fd500c31c2f57",
+      "sha256": "1de3d385a41244db7d6fa2111a7c3062087fb3165b3dfbaa2250dd11eaac79bd"
+    },
+    "experiments/day14/01_real_checkpoint_baseline.py": {
+      "added": "2112f9624b3ce693cf479e3a7b344d5b5bfa1d7c",
+      "sha256": "50da89789063295a1a0f5b36e787e093a10c0afcdf2bea05257033eac0925b68"
+    },
+    "experiments/day14/03_zero_adapter_real_integration.py": {
+      "added": "02e8ceaf46633c9df3cc778a2411be9e729a4d78",
+      "sha256": "eade0b003ceda52a575b0b187e40f52241a03cc1ed4d5c88dfd5860944f46e03"
+    },
+    "experiments/day23/06_native_loss_full_weight_integrity.py": {
+      "added": "0b61a983b860cadcfcd40ff9f84bc0e3c5e71ade",
+      "sha256": "acbb9a5ba8d8710967fed697388d4a760e8624a402f9e0d631036b5ace7b0b48"
+    },
+    "experiments/day40/05_real_semantic_native_gradient.py": {
+      "added": "3c0ae27290fcd83b90171f244dede578b5717dbc",
+      "sha256": "df76f31922a48dd361acd4a8810790933533761fb3886d08d06447c64ebb6e69"
+    },
+    "experiments/day46/07_freeze_partial_validation_labels.py": {
+      "added": "b22fc02a7de826c50b745da8a54b42aedd2b7902",
+      "sha256": "3a97ddc42f38552da71e913d1e0718a5209023c37faffeb1d8a72b8741b9ffae"
+    },
+    "outputs/day11/extended_paraphrase_candidate_audit.json": {
+      "added": "bff3ff528339cd6ee577246cdc77ce10361ad393",
+      "sha256": "e35fff40a90abe08356b347a78e1ed40d7325ad99905d700348bd88b1ba0a50e"
+    },
+    "outputs/day11/multistate_matched_surface_controls.json": {
+      "added": "bff3ff528339cd6ee577246cdc77ce10361ad393",
+      "sha256": "8c789f1638d720260abee117e8f190e85b5529815bd3c4457f0b301ff1b8ba0d"
+    },
+    "outputs/day11/multistate_reasoning_sensitivity.json": {
+      "added": "5ba9103727918f50bec01ce91ca7f7d034e2dfed",
+      "sha256": "b5adb2d6674cd64c4a194a834b5ccf41c97e1ce4f7593221442a622edb0df06a"
+    },
+    "outputs/day11/reasoning_conditioned_smolvla_inference.json": {
+      "added": "c4b99accc58619a20799d7a3bc4431342a964ad0",
+      "sha256": "b276d8189eb427bc426ea52dc81a43b1bb9733de67b4384420dbc130176b53a3"
+    },
+    "outputs/day11/reasoning_interface_preflight_v2.json": {
+      "added": "c4b99accc58619a20799d7a3bc4431342a964ad0",
+      "sha256": "97997629111291cce553c0a5d69a750636c0af690700351b02ef10ef03ba74f9"
+    },
+    "outputs/day11/reasoning_tokenization_audit_v2.json": {
+      "added": "c4b99accc58619a20799d7a3bc4431342a964ad0",
+      "sha256": "eccfa21cac3c3e7f31366fc87d5c5c36b6b12a3914a6c11b1e66dfc4617e42f2"
+    },
+    "outputs/day12/03_multiseed_verified_aggregate.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "0af860c8f93ddbaf958cbd708b4d2afd3cde1bdb3452c2bed63e617e29279f58"
+    },
+    "outputs/day12/04_field_component_diagnostics.json": {
+      "added": "f096cd5d8cf365e33edccd6396fc68b689bf5500",
+      "sha256": "da652c26adeb88960ea2e7a9443e222a3e8c94962c792a1db5515df6f3ed180a"
+    },
+    "outputs/day12/06_field_control_sensitivity.json": {
+      "added": "f096cd5d8cf365e33edccd6396fc68b689bf5500",
+      "sha256": "c1bb216b88a675c8c9683ff48d55b8477ca264ac2be311a0553894fbc312e05b"
+    },
+    "outputs/day12/multiseed_seed20260925_state00.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "73b4aafa6fb15855b530c8839ddc4599efb97d6da7c306be1dd0b1544421248a"
+    },
+    "outputs/day12/multiseed_seed20260925_state01.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "cc006aa206cad7491b7e37da9263b7cb9f2ff973aae1b225cb117ab69d8620df"
+    },
+    "outputs/day12/multiseed_seed20260925_state02.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "66c48132ad8d22d33a7259eea81654ae9045f15d66a44624411e09ccaec9eb3f"
+    },
+    "outputs/day12/multiseed_seed20260925_state03.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "069b128c0a58d96990c52beb94d5024358d1d0a1db724275b74ef9a7e1f6be84"
+    },
+    "outputs/day12/multiseed_seed20260925_state04.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "08c4058371745d1264b8c45fda4d63719edc360c8de54a5e3574678cc0cf97ee"
+    },
+    "outputs/day12/multiseed_seed20260926_state00.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "a5ac70576ea10380c3b37e2df8c0b223c099fde8c5c138cd18d08bec01610d6a"
+    },
+    "outputs/day12/multiseed_seed20260926_state01.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "fd25fbedf2851c6bbc3647213338a70dccd8ccb545be1bd82af2db33d9bea56b"
+    },
+    "outputs/day12/multiseed_seed20260926_state02.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "05234290378c79fd2f7b715edb94f771c6d2a144ed41092cf5b8c16de310ae62"
+    },
+    "outputs/day12/multiseed_seed20260926_state03.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "359cc2f4cca6527f1f2802c8bd18e552d5e3eec5b1ab47917ab2bf1e1b5ea52b"
+    },
+    "outputs/day12/multiseed_seed20260926_state04.json": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "75227e8748dc9e5b91c72d830bfddde0d75621a5a89ee4d23b5ca982c41d2964"
+    },
+    "outputs/day12/noise_seed_20260925.npy": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "efdd4ae51e8a594ab940a014757f937398a9308cfcb09ce428d76b6c0cb12e8a"
+    },
+    "outputs/day12/noise_seed_20260926.npy": {
+      "added": "ae2f2e0e30488a92eae2b5b7e198094d2233341d",
+      "sha256": "e93850b0b0c0081e087efaceeeae139d9aeb4ed7eb483e87695b65847579cb66"
+    },
+    "outputs/day13/02_protocol_v2_historical_registry.json": {
+      "added": "32dbf0290aaee1a5ee6e2838f14fd500c31c2f57",
+      "sha256": "6fadfcf510670c1be80e48a0a8e66cfce0fe72a3d7b54fcbac889591d4e55aac"
+    },
+    "outputs/day14/01_real_checkpoint_baseline.json": {
+      "added": "2112f9624b3ce693cf479e3a7b344d5b5bfa1d7c",
+      "sha256": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869"
+    },
+    "outputs/day14/03_zero_adapter_real_integration.json": {
+      "added": "02e8ceaf46633c9df3cc778a2411be9e729a4d78",
+      "sha256": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818"
+    },
+    "outputs/day15/07_results_source_manifest.json": {
+      "added": "050084158e7201afe8624a7a1452d4af0968f559",
+      "sha256": "45d6dd7a6c1e3c95ad74ac345e12f0cd0a34d5acd286d4317c9fe0d88cad4f7c"
+    },
+    "outputs/day21/03_episode_level_split_manifest.json": {
+      "added": "43c2643797fccf26f5555c34555c048f1367ae39",
+      "sha256": "613027016a1363bade3a15746717bfbbb7ebd5c14855025f08ec584539a7f076"
+    },
+    "outputs/day23/06_native_loss_full_weight_integrity.json": {
+      "added": "0b61a983b860cadcfcd40ff9f84bc0e3c5e71ade",
+      "sha256": "63c1363bfd5f494fa9b30c7a1ddeeee7296b79ded5f0638c65c347f4ece91075"
+    },
+    "outputs/day40/05_real_semantic_native_gradient.json": {
+      "added": "3c0ae27290fcd83b90171f244dede578b5717dbc",
+      "sha256": "3266c86b3c28b6e9d7dc6e7b65ad4d918550ddfc8fc969219bc5dbb15a3cae5d"
+    },
+    "outputs/day42/09_reviewed_supervision_export.json": {
+      "added": "dc104bd24caa3660517753f4c2f8f383337fb883",
+      "sha256": "ab41c6319e0e996188a8059aa7c144c065e0d298838464dca7162134461822f9"
+    },
+    "outputs/day45/02_sparse_supervision_export.json": {
+      "added": "391f5d1aad7ae530d78e745fa5edd804083b0996",
+      "sha256": "fae8a9c46f2da908062f639a60ca84a2245597fa95a6cb806f1e06b8f7686bbf"
+    },
+    "outputs/day46/06_approved_partial_validation_annotations.json": {
+      "added": "691cc301cdc800a97a6fd2e64aa55b2130ba05d3",
+      "sha256": "1887e25db7154077ddfa2bcf8dbc8ef37297835fc98c647f56375b8823413e40"
+    },
+    "outputs/day46/07_frozen_partial_validation_labels.json": {
+      "added": "b22fc02a7de826c50b745da8a54b42aedd2b7902",
+      "sha256": "87cb51723af7950b6d6f7aed24b567d7ca615180b320551393d9a423aa0bf344"
+    },
+    "outputs/day53/05_observation_level_relational_coverage.json": {
+      "added": "a0830f0dfe585131b7684dcd00416ede8e1288c4",
+      "sha256": "febfc0d9e26777eb810387a45dae71cf645e9587672b1e1afd0805e45a1751ef"
+    },
+    "outputs/day53/06_validation_acceptance_decision.json": {
+      "added": "575bd8a5e086d2f2401ba25e0de398b51107a627",
+      "sha256": "1d480320f8edf61fa8242732f679e560359c47c7766ea447869b9f57c7e18532"
+    },
+    "src/reasoning/libero_task0_conditions.py": {
+      "added": "c4b99accc58619a20799d7a3bc4431342a964ad0",
+      "sha256": "9e54bb48f06adc184cdb56f9c2b068dc81efd6ff75f78ff0facff8c9990c4752"
+    },
+    "src/reasoning/reasoning_state.py": {
+      "added": "0de726e3789956d78c35c1eae9ac11bf108e666f",
+      "last_change": "c4b99accc58619a20799d7a3bc4431342a964ad0",
+      "original_sha256": "2aef9dd757fde5a22e6121da53a7d4ba15159c10ac0604ffb3efff26ff4851fe",
+      "sha256": "25bce5ca65f13a34df4a2273d2377050f8388561cd74ff0f070843a07dfe2826"
+    }
+  },
+  "prompt_sensitivity_recomputed": {
+    "comparison_rows": 165,
+    "expected_state_translation_l2": {
+      "excluded": "surface_g_ready_gripping",
+      "minus_three_controls": -0.012643383927817956,
+      "minus_two_controls": 0.005333020829475593
+    },
+    "first_action_l2": {
+      "matched_surface_mean": 0.041810433392742305,
+      "original_paraphrase_mean": 0.1201834279710805,
+      "semantic_mean": 0.04599594718759524,
+      "semantic_minus_surface": 0.004185513794852934
+    },
+    "semantic_minus_surface_by_seed": {
+      "20260924": -0.009554450168013293,
+      "20260925": 0.01744421009593996,
+      "20260926": 0.0046667814566321375
+    },
+    "state_seed_groups": 15,
+    "validated_lexical_controls": 0
+  },
+  "source_repository": "yahyarimi/causal-vla-thesis",
+  "source_revision": "e17c01cdd275531b9d2161afd8f8a28f7285a43c"
+}
