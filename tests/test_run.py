@@ -1,6 +1,8 @@
+import io
 import json
 import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,6 +15,11 @@ class RunTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.output = Path(temp.name)
 
+    def run_command(self, command):
+        # Hide temporary paths so the user sees only the outer run record.
+        with redirect_stdout(io.StringIO()):
+            return record_run(command, self.output)
+
     def test_repeated_runs_keep_separate_artifacts(self):
         command = [
             sys.executable, "-c",
@@ -21,7 +28,7 @@ class RunTests(unittest.TestCase):
             "sample with spaces",
         ]
         for _ in range(2):
-            self.assertEqual(record_run(command, self.output), 0)
+            self.assertEqual(self.run_command(command), 0)
         folders = list(self.output.iterdir())
         self.assertEqual(len(folders), 2)
         for folder in folders:
@@ -31,12 +38,14 @@ class RunTests(unittest.TestCase):
             self.assertEqual((folder / "result.txt").read_text(), command[-1])
 
     def test_failed_command_preserves_exit_code(self):
-        self.assertEqual(record_run([sys.executable, "-c", "exit(7)"], self.output), 7)
+        self.assertEqual(self.run_command([sys.executable, "-c", "raise SystemExit(7)"]), 7)
         record = json.loads(next(self.output.glob("*/run.json")).read_text())
         self.assertEqual(record["exit_code"], 7)
         self.assertIn("finished_utc", record)
 
     def test_missing_executable_records_launch_error(self):
-        self.assertEqual(record_run([str(self.output / "missing")], self.output), 127)
+        with redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(self.run_command([str(self.output / "missing")]), 127)
+        self.assertIn("missing", errors.getvalue())
         record = json.loads(next(self.output.glob("*/run.json")).read_text())
         self.assertIn("launch_error", record)
