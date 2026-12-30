@@ -1,8 +1,13 @@
 # VLA_work
 
-MSc research workspace. Start with the [research plan and handover](docs/research-plan.md) to see what has been agreed and what to do next.
+**Improving Causal Reasoning–Action Faithfulness in Vision–Language–Action Models for Robotic Manipulation**
 
-## First exercise
+We are investigating whether changing a reasoning component leads to an appropriate change in a robot's action. This first milestone covers structured reasoning, split integrity and relational scoring. No model has been trained or evaluated in this checkout.
+
+- Read the [study design and handover](docs/research-plan.md) for the SmolVLA and LIBERO-Spatial plan.
+- Follow the [first exercise](docs/offline-audit.md) to edit one label, check a metric by hand and understand the data audit.
+
+## Run the checks
 
 From the repository root, use Python 3.10+ and Git. This exercise uses only the Python standard library.
 
@@ -10,7 +15,7 @@ From the repository root, use Python 3.10+ and Git. This exercise uses only the 
 python3 scripts/run.py python3 -m unittest discover -s tests -v
 ```
 
-The first `python3` starts the recorder. Everything after `scripts/run.py` is the command it runs from the repository root. The tests check that separate runs keep separate records and that a failed command stays visible as a failure.
+The first `python3` starts the recorder. Everything after `scripts/run.py` is the command it runs from the repository root. The tests use synthetic records to check reasoning edits, split counts, masked scoring, prediction alignment and error handling.
 
 Open `run.json` in the printed directory. Compare `command`, `commit`, `dirty` and `exit_code` with what you ran. A zero exit code means the command succeeded. It says nothing about model performance.
 
@@ -26,7 +31,9 @@ Open `run.json` in the printed directory. Compare `command`, `commit`, `dirty` a
 | Path | Purpose |
 | --- | --- |
 | `docs/research-plan.md` | Research decisions, evidence requirements and next step |
+| `vla/reasoning.py` | Five-field reasoning state and single-component edits |
+| `vla/splits.py` | Episode identity, optional digests and per-task partition checks |
+| `vla/metrics.py` | Relational balanced accuracy and joint exact match |
+| `vla/audit.py` | Validate JSONL inputs and record aligned scores |
 | `scripts/run.py` | Launch a command and record its provenance and outcome |
 | `tests/` | Automated checks |
-
-Add model code, dataset adapters and experiment configurations with the first baseline once the research plan is confirmed.

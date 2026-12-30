@@ -1,34 +1,44 @@
 # Research plan and handover
 
+**Improving Causal Reasoning–Action Faithfulness in Vision–Language–Action Models for Robotic Manipulation**
+
+Source of study decisions: the researcher's supplied *MSc Thesis Research Context*, sections 2–11. The brief describes a local research setup and frozen records. This checkout contains the offline checks and synthetic tests. It has no verified LIBERO episodes, model checkpoints, approvals or measured policy results.
+
 ## Where to resume
 
-The repository has a command recorder and tests. No model has been evaluated. Bring the agreed decisions from *MSc Thesis*, *MSc Thesis Continuation_1* and *MSc Thesis Continuation_2* into this file. Record the source of each decision and flag any conflicts for review.
+1. Locate the **original** split manifest, partial-validation observation list, annotation records, masks and approval evidence. Retain source versions and digests. Reconcile their actual formats with the [offline audit](offline-audit.md). Never regenerate a split or select substitute frames to meet counts.
+2. Review the decision-time annotation rules, vocabulary, reference frame, provenance and independent support for each component. Confirm the scoring conventions with the original protocol before evaluating predictions.
+3. Audit a copy of the normalized records. Compare observation identities to the frozen list and check for repeated content using the source episodes. Document discrepancies before using any labels.
+4. Recover the existing local Ubuntu/Conda package versions, simulator bridge and checkpoint revision. Verify preprocessing and replay one development observation through unmodified SmolVLA with fixed noise. Keep test episodes sealed for the final protocol.
 
-## Decisions to recover
+## Research questions and evidence
 
-| Decision | What we need to know |
-| --- | --- |
-| Question | What claim will we test, and what outcome would count against it? |
-| Method | What changes between the proposed approach and the baseline? |
-| Baseline | Which implementation, version and weights form the comparison? |
-| Data or simulator | Which version, tasks, splits and access conditions apply? |
-| Evaluation | What is the primary metric, its direction, unit, denominator and failure rule? |
-| Resources | What hardware, time and storage are available? |
+| Question | Proposed comparison or check | What it can establish |
+| --- | --- | --- |
+| RQ1. Which reasoning components are necessary at decision time? | Review grounding and coverage, compare modalities and later ablate individual components | Which labels are supportable and useful under the tested conditions |
+| RQ2. How do semantic changes compare with meaning-preserving controls? | Matched semantic edits, legitimate paraphrases and unchanged repeats | Action sensitivity under controlled inputs. Direction and appropriateness need separate evaluation |
+| RQ3. Can reasoning condition a frozen SmolVLA through its native objective? | Compare unmodified and zero-output adapter predictions, verify gradients and parameter updates | Integration and preservation of baseline behavior under tested conditions |
+| RQ4. Does learning improve consistency and manipulation? | Compare pretrained, zero-adapter and learned-adapter policies on matched held-out trials | Independent geometric consistency and closed-loop success, with uncertainty and failures |
 
-## Proposed first experiment
+## Design fixed by the brief
 
-1. Write down the baseline inputs and expected outputs. Check the metric against a tiny example calculated by hand, including a failure case.
-2. Run the baseline on a small development sample. Inspect a prediction and follow it through the metric calculation. Keep final evaluation data separate.
-3. Repeat the command and compare outputs. Document any variation. Treat this as a pipeline check only.
+**Reasoning at time t.** Predict (q, e, ρ, u, g) from the current two RGB views, instruction and eight-dimensional robot state. The five fields are subtask, target, spatial relationship, intended action and expected outcome. Gripper intention belongs inside the action field. Use neither future frames, expert actions nor privileged simulator state to construct deployment inputs. Mask unsupported supervision. An expected outcome is a prediction, never a label copied from a later frame.
 
-## Before reporting a comparison
+**Data.** LIBERO-Spatial has ten tasks, with 40 training, five validation and five test demonstrations per task in the specified partition. Episode separation, historical membership and content uniqueness each require their own evidence. The partial validation set covers 80 observations from ten demonstrations across two tasks. Its scope cannot support claims about all ten tasks.
 
-Define the evaluation protocol before looking at final outcomes. Record the data version and split, code revision, dependency versions, hardware, configuration, seeds, trial count and how failures will be handled. Keep conditions comparable across methods. Retain individual outcomes and report uncertainty appropriate to the independent units of analysis.
+**Reasoning predictor.** R0 uses the instruction alone. R1 adds robot state, R2 adds both cameras instead of state, and R3 uses all three modalities. R4 evaluates R3 with shuffled observations. Freeze the shuffle rule, seed and matching unit before comparison. Report variable-component macro balanced accuracy for the wider protocol, with component accuracies, recalls, confusion matrices and masked exact match. The smaller partial-validation protocol uses relational macro balanced accuracy. Only the latter scorer is implemented here.
 
-For each reported number, link the run records, analysis command and reviewed results table. Explain what the evidence supports and what remains uncertain. Keep negative findings and failed attempts visible.
+**Action policy.** Use LeRobot and pretrained SmolVLA. Compare the original policy, a zero-output conditioning adapter and a learned adapter. The adapter should supply categorical reasoning through the state-conditioning pathway. Prompt edits diagnose language sensitivity. They cannot establish the effect of a dedicated reasoning adapter. OpenVLA is an architectural reference. Direct evaluation of OpenVLA-7B is optional.
+
+**Interventions.** Change one component per comparison. Hold observations, state, unrelated inputs, checkpoint, preprocessing, sampling noise, chunk index and postprocessing fixed. Log the changed field and independent justification for the expected response. Reject incoherent edits from semantic comparisons. Separately measure seven-dimensional first-action Euclidean distance, translation change, individual components and lexical-control contrasts. Define action units, ordering and coordinate frames before geometric interpretation. A large distance can arise from a movement in the wrong direction.
+
+**Training remains pending.** The workstation has about 4 GB of GPU memory. Plan for CPU inference, cached features where valid and small bounded adapter runs. Verify zero-adapter parity under matched noise, freeze the backbone and inspect the trainable parameters. Before any training, establish data readiness, specify native flow-matching and any auxiliary terms, weights, optimizer scope, budget, seeds and evaluation rules, and obtain authorization. The checks in this repository do not train models.
+
+**Reporting.** Separate label prediction, sensitivity, task-relative semantic appropriateness and closed-loop manipulation. Prespecify success, grasp and placement rules, failure handling, trials and independent units. Report by episode, task and seed. Frames from one demonstration are correlated. Retain individual outcomes, uncertainty, failed attempts, configuration, revisions and analysis commands. No composite faithfulness score is approved. A reduced methodological thesis scope would require supervisor approval.
 
 ## Session log
 
-| Milestone | Evidence | Next action |
+| Milestone | Evidence | Open item |
 | --- | --- | --- |
-| Project setup | Recorder and tests in the repository | Recover the agreed thesis plan and identify the smallest baseline run |
+| Repository foundation | Command recorder and regression tests | Record model-specific runtime details with future runs |
+| First implementation | Five-field state, single-component edits, split checks and partial-validation scorer tested on synthetic fixtures | Reconcile source manifests, approval evidence and masks before scoring study data |
